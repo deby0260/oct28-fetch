@@ -1,0 +1,47 @@
+<div class="bottom-navigation">
+  <div class="nav-container">
+    <div class="nav-item"
+         [class.active]="isCurrentRoute('/home')"
+         (click)="navigateToHome()">
+      <ion-icon name="home"></ion-icon>
+      <span>Home</span>
+    </div>
+
+    <div class="nav-item"
+         [class.active]="isCurrentRoute('/created-family') || isCurrentRoute('/register-create-family')"
+         (click)="navigateToFamily()">
+      <ion-icon name="people"></ion-icon>
+      <span>Family</span>
+    </div>
+
+    
+    <div class="nav-item panic-center">
+      <ion-button
+        class="panic-button"
+        [class.disabled]="!userHasFamily"
+        [disabled]="!userHasFamily"
+        fill="clear"
+        (click)="triggerPanic()">
+        <span>Panic!</span>
+      </ion-button>
+    </div>
+
+    <div class="nav-item"
+         [class.active]="isCurrentRoute('/notification-log')"
+         [class.disabled-nav]="!userHasFamily"
+         (click)="navigateToMenu()">
+      <ion-icon name="notifications"></ion-icon>
+      <span>Notification</span>
+      <div class="nav-lock" *ngIf="!userHasFamily">
+        <ion-icon name="lock-closed" class="tiny-lock"></ion-icon>
+      </div>
+    </div>
+
+    <div class="nav-item"
+         [class.active]="isCurrentRoute('/settings')"
+         (click)="navigateToSettings()">
+      <ion-icon name="settings"></ion-icon>
+      <span>Settings</span>
+    </div>
+  </div>
+</div>
